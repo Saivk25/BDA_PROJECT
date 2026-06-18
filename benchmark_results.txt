@@ -1,0 +1,19 @@
+==============================================
+BENCHMARK: Hadoop MapReduce vs Apache Spark
+Dataset: Twitter Sentiment (31,962 tweets)
+==============================================
+Framework       Time    Records/sec
+MapReduce       42s     761/sec
+Spark           11.2s   2,853/sec
+Speedup         3.75x faster with Spark
+==============================================
+SENTIMENT DISTRIBUTION (Twitter)
+Positive: 15,758  (49.3%)
+Neutral:  10,137  (31.7%)
+Negative:  6,067  (19.0%)
+==============================================
+KEY INSIGHT: Spark avoids disk I/O between
+map and reduce stages, keeping data in RAM.
+MapReduce writes intermediate results to disk
+after every map phase - this is why it's slower.
+==============================================
